@@ -9,7 +9,7 @@ const LARGURA_PADRAO = 1600
 const LARGURA_AVATAR = 320
 const LARGURAS = {
   'logo-principal': 320,
-  'logo-cambridge': 480,
+  'livros-ingles': 640,
   'logo-google': 240,
   'teste-nivel-estudante': 400,
   'metodologia-aprender': 640,
@@ -18,7 +18,10 @@ const LARGURAS = {
   'carrossel-provas-internacionais': 1200,
   'carrossel-viagens': 1200,
   'carrossel-profissional': 1200,
+  'causas-sociais': 1280,
 }
+
+const APARAR = new Set(['logo-principal'])
 
 const HERO = { nome: 'hero-fundo', larguras: [800, 1600] }
 const PUBLIC_IMG = path.resolve('public/img')
@@ -34,8 +37,10 @@ for (const arquivo of arquivos) {
   const saida = path.join(DESTINO, `${nome}.webp`)
   const largura = LARGURAS[nome] ?? (/^(professor|alun[oa])-/.test(nome) ? LARGURA_AVATAR : LARGURA_PADRAO)
 
-  await sharp(entrada)
-    .rotate()
+  const imagem = sharp(entrada).rotate()
+  if (APARAR.has(nome)) imagem.trim()
+
+  await imagem
     .resize({ width: largura, withoutEnlargement: true })
     .webp({ quality: 74 })
     .toFile(saida)

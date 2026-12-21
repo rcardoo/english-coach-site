@@ -4,8 +4,8 @@ import './Logo.css'
 
 export default function Logo({ size = 'md' }) {
   return (
-    <Link to="/" className={`logo logo--${size}`} aria-label="Brasil English Coach — início">
-      <img src={logo} alt="Brasil English Coach" width="320" height="240" />
+    <Link to="/" className={`logo logo--${size}`} aria-label="English Coach Idiomas — início">
+      <img src={logo} alt="English Coach Idiomas" width="320" height="109" />
     </Link>
   )
 }

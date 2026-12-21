@@ -1,8 +1,8 @@
 import { FaStar } from 'react-icons/fa'
 import { LuArrowRight } from 'react-icons/lu'
-import logoCambridge from '../../assets/otimizadas/logo-cambridge.webp'
 import logoGoogle from '../../assets/otimizadas/logo-google.webp'
 import Button from '../Button/Button.jsx'
+import UkFlag from '../UkFlag/UkFlag.jsx'
 import './Hero.css'
 
 export default function Hero() {
@@ -42,8 +42,8 @@ export default function Hero() {
 
           <ul className="hero__trust">
             <li className="hero__trust-item">
-              <img src={logoCambridge} alt="University of Cambridge" width="128" height="28" />
-              <span>Material Cambridge</span>
+              <UkFlag className="hero__trust-flag" />
+              <span>Material internacional</span>
             </li>
             <li className="hero__trust-item">
               <img src={logoGoogle} alt="Google" width="62" height="21" className="hero__trust-google" />

@@ -27,9 +27,6 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href={`mailto:${contact.email}`}>{contact.email}</a>
-              </li>
-              <li>
                 <a href="https://www.instagram.com/englishcoach.idiomas/" target="_blank" rel="noreferrer">
                   Instagram
                 </a>
@@ -49,7 +46,7 @@ export default function Footer() {
         </div>
 
         <div className="site-footer__bottom">
-          <span>© {year} Brasil English Coach. Todos os direitos reservados.</span>
+          <span>© {year} English Coach Idiomas. Todos os direitos reservados.</span>
           <Link to="/creditos" className="site-footer__credits">
             Créditos das imagens
           </Link>

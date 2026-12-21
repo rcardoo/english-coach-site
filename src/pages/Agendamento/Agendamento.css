@@ -280,7 +280,13 @@
   opacity: 1;
 }
 
-.booking__done .booking__done-small { font-size: 0.8125rem; }
+.booking__done { scroll-margin-top: 90px; }
+
+.booking__done .booking__submit {
+  margin-top: 1.25rem;
+  color: #fff;
+  text-decoration: none;
+}
 
 .booking__done a { color: var(--ec-primary); }
 
@@ -333,4 +339,32 @@
   font-size: 0.8125rem;
   font-weight: 600;
   color: #b3202f;
+}
+
+.booking__simulation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--ec-muted);
+}
+
+.booking__simulate {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ec-primary);
+  text-decoration: none;
+  background: var(--ec-primary-soft);
+  border-radius: 999px;
+  transition: transform 0.2s ease;
+}
+
+@media (hover: hover) {
+  .booking__simulate:hover { transform: translateY(-2px); }
 }

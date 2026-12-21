@@ -1,17 +1,14 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { LuArrowRight, LuCheck, LuCircleAlert, LuCircleCheck, LuClock, LuMapPin, LuMessageCircle } from 'react-icons/lu'
+import { LuArrowRight, LuCalculator, LuCheck, LuCircleAlert, LuCircleCheck, LuClock, LuMapPin, LuMessageCircle } from 'react-icons/lu'
 import FadeIn from '../../components/FadeIn/FadeIn.jsx'
-import { WHATSAPP_URL, contact, pricing } from '../../data/homeContent.js'
+import { WHATSAPP_URL, contact } from '../../data/homeContent.js'
 import { maskPhone } from '../../utils/phone.js'
 import './Agendamento.css'
 
-const PARA_QUEM = ['Mim', 'Meu filho(a)', 'Outra pessoa']
 const OBJETIVOS = ['Conversação', 'Viagens', 'Trabalho', 'Provas internacionais', 'Outro']
-const NIVEIS = ['Nunca estudei', 'Básico', 'Intermediário', 'Avançado', 'Não sei']
 const DIAS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
 const PERIODOS = ['Manhã', 'Tarde', 'Noite']
-const PLANOS = [...pricing.map((p) => p.name), 'Ainda não sei']
 
 const beneficios = [
   'Aula experimental gratuita e sem compromisso',
@@ -67,30 +64,31 @@ function ChipGroup({ legend, name, options, value, onChange, multiple = false, e
 function validate(form) {
   const errors = {}
   if (form.nome.trim().length < 3) errors.nome = 'Informe seu nome completo.'
+  const idade = Number(form.idade)
+  if (!form.idade) errors.idade = 'Informe sua idade.'
+  else if (!Number.isInteger(idade) || idade < 5 || idade > 100) errors.idade = 'Idade inválida.'
   if (!form.whatsapp) errors.whatsapp = 'Informe seu WhatsApp com DDD.'
   else if (!/^\(\d{2}\) \d{4,5}-\d{4}$/.test(form.whatsapp)) errors.whatsapp = 'Número incompleto. Ex.: (85) 99999-0000.'
   if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) errors.email = 'E-mail inválido.'
   if (!form.objetivo) errors.objetivo = 'Escolha seu objetivo.'
-  if (!form.nivel) errors.nivel = 'Escolha seu nível.'
   if (!form.dias.length) errors.dias = 'Escolha pelo menos um dia.'
   if (!form.periodo) errors.periodo = 'Escolha um período.'
   return errors
 }
 
-const FIELD_ORDER = ['nome', 'whatsapp', 'email', 'objetivo', 'nivel', 'dias', 'periodo']
-const INPUT_IDS = { nome: 'ag-nome', whatsapp: 'ag-whatsapp', email: 'ag-email' }
+const FIELD_ORDER = ['nome', 'idade', 'whatsapp', 'email', 'objetivo', 'dias', 'periodo']
+const INPUT_IDS = { nome: 'ag-nome', idade: 'ag-idade', whatsapp: 'ag-whatsapp', email: 'ag-email' }
 
 function cardRows(form) {
   return [
     ['Nome', form.nome],
+    ['Idade', form.idade && `${form.idade} anos`],
     ['WhatsApp', form.whatsapp],
     ['E-mail', form.email],
-    ['A aula é para', form.paraQuem],
     ['Objetivo', form.objetivo],
-    ['Nível atual', form.nivel],
     ['Dias', form.dias.join(', ')],
     ['Período', form.periodo],
-    ['Plano', form.plano],
+    ['Simulação', form.simulacao],
     ['Observações', form.obs],
   ].filter(([, value]) => value)
 }
@@ -102,7 +100,7 @@ function buildMessage(form) {
   const rows = cardRows(form).map(([label, value]) => `▸ *${label}:* ${value}`)
   return [
     `*${CARD_TITLE}*`,
-    '_Brasil English Coach_',
+    '_English Coach Idiomas_',
     CARD_DIVIDER,
     ...rows,
     CARD_DIVIDER,
@@ -115,7 +113,7 @@ function CardPreview({ form }) {
     <div className="booking__preview" aria-label="Prévia da mensagem enviada">
       <div className="booking__bubble">
         <strong>{CARD_TITLE}</strong>
-        <em>Brasil English Coach</em>
+        <em>English Coach Idiomas</em>
         <hr />
         {cardRows(form).map(([label, value]) => (
           <span key={label} className="booking__bubble-row">
@@ -131,20 +129,24 @@ function CardPreview({ form }) {
 
 export default function Agendamento() {
   const { state } = useLocation()
-  const [form, setForm] = useState({
-    nome: state?.nome ?? '',
-    whatsapp: state?.whatsapp ?? '',
-    email: '',
-    paraQuem: state?.paraQuem ?? 'Mim',
-    objetivo: '',
-    nivel: '',
-    dias: [],
-    periodo: '',
-    plano: state?.plano ?? 'Ainda não sei',
-    obs: '',
+  const [form, setForm] = useState(() => {
+    const inicial = {
+      nome: '',
+      idade: '',
+      whatsapp: '',
+      email: '',
+      objetivo: '',
+      dias: [],
+      periodo: '',
+      simulacao: '',
+      obs: '',
+    }
+    const recebido = Object.fromEntries(Object.entries(state ?? {}).filter(([k]) => k in inicial))
+    return { ...inicial, ...recebido }
   })
   const [attempted, setAttempted] = useState(false)
-  const [sentUrl, setSentUrl] = useState('')
+  const [review, setReview] = useState(false)
+  const [opened, setOpened] = useState(false)
 
   const set = (field) => (value) => setForm((f) => ({ ...f, [field]: value }))
   const setInput = (field) => (e) =>
@@ -174,10 +176,19 @@ export default function Agendamento() {
       el?.closest('.booking__group, .booking__field')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
       return
     }
-    const url = `${WHATSAPP_URL}?text=${encodeURIComponent(buildMessage(form))}`
-    setSentUrl(url)
-    window.open(url, '_blank', 'noopener')
+    setReview(true)
+    requestAnimationFrame(() =>
+      document.getElementById('booking-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+    )
   }
+
+  const editar = () => {
+    setReview(false)
+    setOpened(false)
+  }
+
+  const primeiroNome = form.nome.trim().split(' ')[0]
+  const whatsappUrl = `${WHATSAPP_URL}?text=${encodeURIComponent(buildMessage(form))}`
 
   return (
     <section className="section booking">
@@ -232,24 +243,38 @@ export default function Agendamento() {
 
           <div className="col-12 lg:col-7">
             <FadeIn delay={0.1}>
-              {sentUrl ? (
-                <div className="booking__card booking__done" role="status">
+              {review ? (
+                <div id="booking-card" className="booking__card booking__done" role="status">
                   <LuCircleCheck className="booking__done-icon" aria-hidden="true" />
-                  <h2 className="booking__done-title">Quase lá, {form.nome.split(' ')[0]}!</h2>
+                  <h2 className="booking__done-title">
+                    {opened ? `Quase lá, ${primeiroNome}!` : `Confira sua mensagem, ${primeiroNome}`}
+                  </h2>
                   <p>
-                    Abrimos o WhatsApp com este card pronto. É só tocar em <strong>enviar</strong> na conversa para
-                    concluir o agendamento.
+                    {opened ? (
+                      <>
+                        Abrimos o WhatsApp com esta mensagem. Toque em <strong>enviar</strong> na conversa para concluir
+                        o agendamento.
+                      </>
+                    ) : (
+                      <>
+                        Esta mensagem vai para o nosso WhatsApp. Se estiver tudo certo, toque no botão abaixo e depois
+                        em <strong>enviar</strong> na conversa.
+                      </>
+                    )}
                   </p>
                   <CardPreview form={form} />
-                  <p className="booking__done-small">
-                    O WhatsApp não abriu?{' '}
-                    <a href={sentUrl} target="_blank" rel="noreferrer">
-                      Clique aqui para abrir
-                    </a>
-                    .
-                  </p>
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="booking__submit"
+                    onClick={() => setOpened(true)}
+                  >
+                    {opened ? 'Abrir o WhatsApp de novo' : 'Abrir WhatsApp e enviar'}
+                    <LuArrowRight size={18} aria-hidden="true" />
+                  </a>
                   <div className="booking__done-actions">
-                    <button type="button" className="booking__link-btn" onClick={() => setSentUrl('')}>
+                    <button type="button" className="booking__link-btn" onClick={editar}>
                       Editar respostas
                     </button>
                     <Link to="/" className="booking__link-btn">
@@ -261,7 +286,7 @@ export default function Agendamento() {
                 <form className="booking__card" onSubmit={handleSubmit} noValidate>
                   <h2 className="booking__step">1. Seus dados</h2>
                   <div className="row g-4">
-                    <div className="col-12 booking__field">
+                    <div className="col-12 md:col-8 booking__field">
                       <label htmlFor="ag-nome" className="booking__label">
                         Nome completo
                       </label>
@@ -275,6 +300,24 @@ export default function Agendamento() {
                         onChange={setInput('nome')}
                       />
                       <FieldError id="erro-nome" message={errors.nome} />
+                    </div>
+                    <div className="col-12 md:col-4 booking__field">
+                      <label htmlFor="ag-idade" className="booking__label">
+                        Idade
+                      </label>
+                      <input
+                        id="ag-idade"
+                        {...fieldProps('idade')}
+                        type="number"
+                        inputMode="numeric"
+                        min="5"
+                        max="100"
+                        placeholder="Ex.: 25"
+                        required
+                        value={form.idade}
+                        onChange={setInput('idade')}
+                      />
+                      <FieldError id="erro-idade" message={errors.idade} />
                     </div>
                     <div className="col-12 md:col-6 booking__field">
                       <label htmlFor="ag-whatsapp" className="booking__label">
@@ -310,14 +353,6 @@ export default function Agendamento() {
                     </div>
                   </div>
 
-                  <ChipGroup
-                    legend="A aula é para"
-                    name="paraQuem"
-                    options={PARA_QUEM}
-                    value={form.paraQuem}
-                    onChange={set('paraQuem')}
-                  />
-
                   <h2 className="booking__step">2. Seu objetivo</h2>
                   <ChipGroup
                     legend="Por que você quer aprender inglês?"
@@ -326,14 +361,6 @@ export default function Agendamento() {
                     value={form.objetivo}
                     onChange={set('objetivo')}
                     error={errors.objetivo}
-                  />
-                  <ChipGroup
-                    legend="Qual é o seu nível hoje?"
-                    name="nivel"
-                    options={NIVEIS}
-                    value={form.nivel}
-                    onChange={set('nivel')}
-                    error={errors.nivel}
                   />
 
                   <h2 className="booking__step">3. Melhor horário</h2>
@@ -359,17 +386,7 @@ export default function Agendamento() {
                   )}
 
                   <div className="row g-4 booking__extra">
-                    <div className="col-12 md:col-6">
-                      <label htmlFor="ag-plano" className="booking__label">
-                        Plano de interesse
-                      </label>
-                      <select id="ag-plano" className="booking__input" value={form.plano} onChange={setInput('plano')}>
-                        {PLANOS.map((p) => (
-                          <option key={p}>{p}</option>
-                        ))}
-                      </select>
-                    </div>
-                    <div className="col-12 md:col-6">
+                    <div className="col-12">
                       <label htmlFor="ag-obs" className="booking__label">
                         Observações <span className="booking__optional">(opcional)</span>
                       </label>
@@ -380,6 +397,13 @@ export default function Agendamento() {
                         value={form.obs}
                         onChange={setInput('obs')}
                       />
+                      <div className="booking__simulation">
+                        {form.simulacao && <span>Sua simulação: {form.simulacao}</span>}
+                        <Link to="/#valores" state={{ form }} className="booking__simulate">
+                          <LuCalculator size={16} aria-hidden="true" />
+                          {form.simulacao ? 'Simular novamente' : 'Simular valores do curso'}
+                        </Link>
+                      </div>
                     </div>
                   </div>
 

@@ -9,13 +9,15 @@ import fotoJorgeana from '../assets/otimizadas/aluna-jorgeana.webp'
 import fotoProvas from '../assets/otimizadas/carrossel-provas-internacionais.webp'
 import fotoViagens from '../assets/otimizadas/carrossel-viagens.webp'
 import fotoProfissional from '../assets/otimizadas/carrossel-profissional.webp'
-import logoCambridge from '../assets/otimizadas/logo-cambridge.webp'
+import fotoLivros from '../assets/otimizadas/livros-ingles.webp'
+import fotoCausasSociais from '../assets/otimizadas/causas-sociais.webp'
+
+export const VIDEO_AULA_ID = 'OEqTnGCcLUk'
 
 export const WHATSAPP_URL = 'https://wa.me/5585996401985'
 
 export const contact = {
   whatsapp: '(85) 99640-1985',
-  email: 'contato@englishcoachidiomas.com',
   address: 'Rua Padre Valdevino, 227, Sobreloja, Centro — Fortaleza',
   hours: ['Seg a sex: 09:00 às 21:00', 'Sáb: 08:00 às 12:00', 'Dom: fechado'],
 }
@@ -104,7 +106,7 @@ export const plans = [
 
 export const comparison = {
   columns: [
-    { label: 'Brasil English Coach', short: 'BEC', highlight: true },
+    { label: 'English Coach Idiomas', short: 'ECI', highlight: true },
     { label: 'Cursos em grupo', short: 'Grupo' },
     { label: 'Apps de idiomas', short: 'Apps' },
   ],
@@ -120,32 +122,21 @@ export const comparison = {
   ],
 }
 
-export { logoCambridge }
+export { fotoCausasSociais, fotoLivros }
 
-export const pricing = [
-  {
-    name: 'Inglês Flex/VIP Online 40h',
-    others: 'R$ 1.239,99',
-    price: 'R$ 280,00',
-    schedule: '1 aula de 1h ou 2 aulas de 30min por semana',
-    hours: '40h',
-    featured: true,
-  },
-  {
-    name: 'Inglês Flex/VIP Online 80h',
-    others: 'R$ 1.837,99',
-    price: 'R$ 480,00',
-    schedule: '2 aulas de 1h ou até 4 aulas de 30min por semana',
-    hours: '80h',
-  },
-  {
-    name: 'Inglês Flex/VIP Online Premium',
-    others: 'R$ 2.749,99',
-    price: 'R$ 660,00',
-    schedule: '3 aulas de 1h ou até 6 aulas de 30min por semana',
-    hours: '120h',
-  },
-]
+export const simulador = {
+  horasSemana: [1, 2, 3],
+  cargas: [40, 80, 120],
+  faixas: [
+    { min: 120, valor: 72 },
+    { min: 80, valor: 78 },
+    { min: 40, valor: 84 },
+    { min: 0, valor: 90 },
+  ],
+  outrosValorHora: 150,
+  semanasDeAulaPorAno: 40,
+  maxParcelas: 12,
+}
 
 export const teachers = [
   {
@@ -201,7 +192,7 @@ export const faqs = [
   },
   {
     q: 'Quanto custa o curso?',
-    a: 'O valor depende da frequência e do plano montado para você. Apresentamos tudo ao final da aula experimental.',
+    a: 'Você pode simular o valor na seção Valores, escolhendo horas por semana e carga horária. As condições são negociáveis e fechamos tudo com você depois da aula experimental.',
   },
 ]
 
@@ -270,15 +261,21 @@ export const imageCredits = [
     url: 'https://unsplash.com/pt-br/fotografias/duas-criancas-brincando-de-flecha-t3IYuQZRDNE',
   },
   {
-    image: logoCambridge,
-    logo: true,
-    title: 'Logo da University of Cambridge',
-    usedIn: 'Valores — material Cambridge',
-    author: 'Dm980cam',
-    authorUrl: 'https://commons.wikimedia.org/wiki/User:Dm980cam',
-    source: 'Wikimedia Commons',
-    url: 'https://commons.wikimedia.org/wiki/File:University_of_Cambridge_logo.png',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br',
+    image: fotoLivros,
+    title: 'Livros de inglês com fundo branco',
+    usedIn: 'Valores — material didático internacional',
+    author: 'Magnific',
+    authorUrl: 'https://www.magnific.com/br/autor/magnific',
+    source: 'Magnific',
+    url: 'https://www.magnific.com/br/fotos-gratis/livros-de-ingles-com-fundo-branco_27617655.htm',
+  },
+  {
+    image: fotoCausasSociais,
+    title: 'Pessoas empilhando as mãos juntas no parque',
+    usedIn: 'Causas sociais — fundo',
+    author: 'rawpixel.com',
+    authorUrl: 'https://www.magnific.com/br/autor/rawpixel-com',
+    source: 'Magnific',
+    url: 'https://www.magnific.com/br/fotos-gratis/pessoas-empilhando-as-maos-juntas-no-parque_3469641.htm',
   },
 ]

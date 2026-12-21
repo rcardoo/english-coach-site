@@ -14,7 +14,7 @@ export default function Creditos() {
         <ul className="credits__list">
           {imageCredits.map((credit) => (
             <li key={credit.url} className="credit">
-              <img className={`credit__thumb${credit.logo ? ' credit__thumb--logo' : ''}`} src={credit.image} alt="" loading="lazy" width="160" height="107" />
+              <img className="credit__thumb" src={credit.image} alt="" loading="lazy" width="160" height="107" />
               <div>
                 <p className="credit__title">{credit.title}</p>
                 <p className="credit__meta">Usada em: {credit.usedIn}</p>
@@ -28,14 +28,6 @@ export default function Creditos() {
                     {credit.source}
                     <LuExternalLink size={12} aria-hidden="true" />
                   </a>
-                  {credit.license && (
-                    <>
-                      {' '}— licença{' '}
-                      <a href={credit.licenseUrl} target="_blank" rel="noreferrer">
-                        {credit.license}
-                      </a>
-                    </>
-                  )}
                 </p>
               </div>
             </li>

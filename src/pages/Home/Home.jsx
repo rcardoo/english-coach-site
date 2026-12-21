@@ -6,7 +6,8 @@ import Hero from '../../components/Hero/Hero.jsx'
 import HowItWorks from '../../components/HowItWorks/HowItWorks.jsx'
 import Pricing from '../../components/Pricing/Pricing.jsx'
 import PlanSection from '../../components/PlanSection/PlanSection.jsx'
-import ScheduleCta from '../../components/ScheduleCta/ScheduleCta.jsx'
+import Scholarships from '../../components/Scholarships/Scholarships.jsx'
+import SocialCauses from '../../components/SocialCauses/SocialCauses.jsx'
 import Teachers from '../../components/Teachers/Teachers.jsx'
 import Testimonials from '../../components/Testimonials/Testimonials.jsx'
 
@@ -19,9 +20,10 @@ export default function Home() {
       <PlanSection />
       <Comparison />
       <Pricing />
+      <Scholarships />
       <Teachers />
-      <ScheduleCta />
       <Testimonials />
+      <SocialCauses />
       <Faq />
       <FinalCta />
     </>

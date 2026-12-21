@@ -35,13 +35,6 @@
   border-radius: 10px;
 }
 
-.credit__thumb--logo {
-  padding: 0.75rem;
-  object-fit: contain;
-  background: #fff;
-  border: 1px solid var(--ec-border);
-}
-
 .credit__title {
   margin: 0 0 0.25rem;
   font-weight: 700;

@@ -42,7 +42,7 @@ export default function Comparison() {
         <FadeIn delay={0.15} className="cmp-wrap">
           <table className="cmp-table">
             <caption className="visually-hidden">
-              Comparação entre Brasil English Coach, cursos em grupo e apps de idiomas
+              Comparação entre English Coach Idiomas, cursos em grupo e apps de idiomas
             </caption>
             <thead>
               <tr>
