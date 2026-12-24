@@ -4,6 +4,7 @@ import { LuArrowRight, LuCalculator, LuCheck, LuCircleAlert, LuCircleCheck, LuCl
 import FadeIn from '../../components/FadeIn/FadeIn.jsx'
 import { WHATSAPP_URL, contact } from '../../data/homeContent.js'
 import { maskPhone } from '../../utils/phone.js'
+import { useSeo } from '../../utils/useSeo.js'
 import './Agendamento.css'
 
 const OBJETIVOS = ['Conversação', 'Viagens', 'Trabalho', 'Provas internacionais', 'Outro']
@@ -128,6 +129,13 @@ function CardPreview({ form }) {
 }
 
 export default function Agendamento() {
+  useSeo({
+    title: 'Agende sua aula experimental grátis — English Coach Idiomas',
+    description:
+      'Escolha o melhor dia e horário para a sua aula experimental de inglês, gratuita e com teste de nível. Confirmamos pelo WhatsApp.',
+    path: '/agendamento',
+  })
+
   const { state } = useLocation()
   const [form, setForm] = useState(() => {
     const inicial = {

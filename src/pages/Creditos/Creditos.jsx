@@ -1,8 +1,16 @@
 import { LuExternalLink } from 'react-icons/lu'
 import { imageCredits } from '../../data/homeContent.js'
+import { useSeo } from '../../utils/useSeo.js'
 import './Creditos.css'
 
 export default function Creditos() {
+  useSeo({
+    title: 'Créditos das imagens — English Coach Idiomas',
+    description:
+      'Autores das fotos usadas no site da English Coach Idiomas.',
+    path: '/creditos',
+  })
+
   return (
     <section className="section credits">
       <div className="container">

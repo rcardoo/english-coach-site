@@ -10,8 +10,16 @@ import Scholarships from '../../components/Scholarships/Scholarships.jsx'
 import SocialCauses from '../../components/SocialCauses/SocialCauses.jsx'
 import Teachers from '../../components/Teachers/Teachers.jsx'
 import Testimonials from '../../components/Testimonials/Testimonials.jsx'
+import { useSeo } from '../../utils/useSeo.js'
 
 export default function Home() {
+  useSeo({
+    title: 'English Coach Idiomas — Inglês online com aula particular',
+    description:
+      'Inglês online com aula particular para adolescentes a partir de 13 anos e adultos. Agende sua aula experimental grátis.',
+    path: '/',
+  })
+
   return (
     <>
       <Hero />
